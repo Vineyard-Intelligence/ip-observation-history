@@ -65,6 +65,11 @@ async function addresses(kind, payload) {
     const doc = JSON.parse(payload);
     return (doc.prefixes ?? []).map((p) => p.ipv4Prefix).filter(Boolean);
   }
+  // MISP warninglists: { list: ["1.2.3.0/24", ...] }, already CIDRs.
+  if (kind === "misp") {
+    const doc = JSON.parse(payload);
+    return (doc.list ?? []).filter((v) => typeof v === "string");
+  }
   if (kind === "airvpn") {
     const doc = JSON.parse(payload);
     return (doc.servers ?? [])
@@ -278,7 +283,9 @@ async function main() {
         }
       }
 
-      state.sources[src.label] = { url: src.url, entries: next };
+      // `name` is the title the reader shows (NordVPN, not nordvpn_entry); it rides along with the
+      // url and reaches index.json, which is the only channel the pack reads.
+      state.sources[src.label] = { url: src.url, name: src.name, entries: next };
       totalEntries += Object.keys(next).length;
     }
 

@@ -47,6 +47,15 @@ bundled snapshot.
 | Bitsight | `bitsight` | <https://raw.githubusercontent.com/OpenFilters/internet-scanners/main/cidr/bitsight_v4.txt> |
 | Intrinsec | `intrinsec` | <https://raw.githubusercontent.com/OpenFilters/internet-scanners/main/cidr/intrinsec_v4.txt> |
 | Criminal IP | `criminal_ip` | <https://raw.githubusercontent.com/OpenFilters/internet-scanners/main/cidr/criminalip_v4.txt> |
+| Coalition Signals Intelligence | `coalition_intel` | <https://raw.githubusercontent.com/MISP/misp-warninglists/main/lists/coalition-signals-intelligence-nt-scanning/list.json> |
+| Shodan Internet Census | `internet_census` | <https://raw.githubusercontent.com/MISP/misp-warninglists/main/lists/internet-census-nt-scanning/list.json> |
+| Check-Host.net | `check_host_net` | <https://raw.githubusercontent.com/MISP/misp-warninglists/main/lists/check-host-net/list.json> |
+| MODAT | `modat` | <https://raw.githubusercontent.com/MISP/misp-warninglists/main/lists/modat-scanner/list.json> |
+| BufferOver | `bufferover` | <https://raw.githubusercontent.com/MISP/misp-warninglists/main/lists/bufferover-nt-scanning/list.json> |
+| IPIP.net | `ipip` | <https://raw.githubusercontent.com/MISP/misp-warninglists/main/lists/ipip-nt-scanning/list.json> |
+
+`coalition_intel`, `internet_census`, `check_host_net`, `modat`, `bufferover` and `ipip` are
+[MISP warninglists](https://github.com/MISP/misp-warninglists), published under CC0 1.0.
 
 ### C2 / malware
 
@@ -120,6 +129,13 @@ bundled snapshot.
 | SSL proxy | `ssl_proxy` | <https://raw.githubusercontent.com/firehol/blocklist-ipsets/master/sslproxies.ipset> |
 | VyprVPN | `vyprvpn_entry` | <https://support.vyprvpn.com/hc/article_attachments/46761120489229> |
 | TorGuard | `torguard_entry` | <https://torguard.net/downloads/OpenVPN-TCP-Linux.zip> |
+| Private Internet Access | `pia_ranges` | <https://raw.githubusercontent.com/X4BNet/lists_vpn/main/input/vpn/ips/pia.txt> |
+| ProtonVPN | `protonvpn_ranges` | <https://raw.githubusercontent.com/X4BNet/lists_vpn/main/input/vpn/ips/protonvpn.txt> |
+
+`_entry` values are the providers' own connection endpoints, not their egress addresses.
+`pia_ranges` and `protonvpn_ranges` are
+[X4BNet/lists_vpn](https://github.com/X4BNet/lists_vpn) input lists — provider-owned networks, MIT
+licence, © 2024 X4B (Mathew Heard).
 
 ### Non-routable
 

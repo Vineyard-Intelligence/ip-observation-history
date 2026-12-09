@@ -154,6 +154,48 @@
     "kind": "cidr"
   },
   {
+    "bucket": "scanner",
+    "name": "Coalition Signals Intelligence",
+    "label": "coalition_intel",
+    "url": "https://raw.githubusercontent.com/MISP/misp-warninglists/main/lists/coalition-signals-intelligence-nt-scanning/list.json",
+    "kind": "misp"
+  },
+  {
+    "bucket": "scanner",
+    "name": "Shodan Internet Census",
+    "label": "internet_census",
+    "url": "https://raw.githubusercontent.com/MISP/misp-warninglists/main/lists/internet-census-nt-scanning/list.json",
+    "kind": "misp"
+  },
+  {
+    "bucket": "scanner",
+    "name": "Check-Host.net",
+    "label": "check_host_net",
+    "url": "https://raw.githubusercontent.com/MISP/misp-warninglists/main/lists/check-host-net/list.json",
+    "kind": "misp"
+  },
+  {
+    "bucket": "scanner",
+    "name": "MODAT",
+    "label": "modat",
+    "url": "https://raw.githubusercontent.com/MISP/misp-warninglists/main/lists/modat-scanner/list.json",
+    "kind": "misp"
+  },
+  {
+    "bucket": "scanner",
+    "name": "BufferOver",
+    "label": "bufferover",
+    "url": "https://raw.githubusercontent.com/MISP/misp-warninglists/main/lists/bufferover-nt-scanning/list.json",
+    "kind": "misp"
+  },
+  {
+    "bucket": "scanner",
+    "name": "IPIP.net",
+    "label": "ipip",
+    "url": "https://raw.githubusercontent.com/MISP/misp-warninglists/main/lists/ipip-nt-scanning/list.json",
+    "kind": "misp"
+  },
+  {
     "bucket": "c2",
     "name": "Cobalt Strike",
     "label": "cobalt_strike",
@@ -557,6 +599,20 @@
     "name": "SSL proxy",
     "label": "ssl_proxy",
     "url": "https://raw.githubusercontent.com/firehol/blocklist-ipsets/master/sslproxies.ipset",
+    "kind": "cidr"
+  },
+  {
+    "bucket": "anonymizer",
+    "name": "Private Internet Access",
+    "label": "pia_ranges",
+    "url": "https://raw.githubusercontent.com/X4BNet/lists_vpn/main/input/vpn/ips/pia.txt",
+    "kind": "cidr"
+  },
+  {
+    "bucket": "anonymizer",
+    "name": "ProtonVPN",
+    "label": "protonvpn_ranges",
+    "url": "https://raw.githubusercontent.com/X4BNet/lists_vpn/main/input/vpn/ips/protonvpn.txt",
     "kind": "cidr"
   },
   {
