@@ -46,7 +46,8 @@ for (const line of text.split("\n")) {
   const [startRaw, endRaw, asn, country, org] = line.split("\t");
   const start = Number(startRaw);
   const end = Number(endRaw);
-  if (!Number.isInteger(start) || !Number.isInteger(end) || !asn) continue;
+  // ASN 0 is iptoasn's "not routed": an origin that does not exist is not an origin.
+  if (!Number.isInteger(start) || !Number.isInteger(end) || !asn || Number(asn) === 0) continue;
   for (let o1 = start >>> 24; o1 <= end >>> 24; o1++) {
     const base = o1 * 2 ** 24;
     let shard = shards.get(o1);
