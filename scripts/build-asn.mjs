@@ -18,6 +18,9 @@ const ROOT = dirname(dirname(fileURLToPath(import.meta.url)));
 const OUT = join(ROOT, "asn");
 const STATE_DIR = join(ROOT, "state");
 const SOURCE = "https://iptoasn.com/data/ip2asn-v4-u32.tsv.gz";
+// ASN category and routing-graph role: ipverse's own derivation (CC0). One 67 MB JSON a build; only
+// the ASNs this layer keeps are copied into it.
+const METADATA = "https://raw.githubusercontent.com/ipverse/as-metadata/master/as.json";
 const LICENSE = "PDDL 1.0 (public domain dedication)";
 const BUILT = Math.floor(Date.now() / 1000);
 
@@ -80,6 +83,20 @@ const isTracked = (start, end) => {
 };
 if (!tracked.length) console.warn("no tracked ranges in state/ — keeping the whole layer");
 
+// ASN -> [category, network_role]. Absent for an ASN means ipverse has no verdict for it.
+const meta = new Map();
+try {
+  const res = await fetch(METADATA, { headers: { "user-agent": "ip-classification-history/1.0" } });
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  for (const entry of await res.json()) {
+    if (entry?.asn == null) continue;
+    meta.set(String(entry.asn), [entry.metadata?.category ?? null, entry.metadata?.networkRole ?? null]);
+  }
+} catch (e) {
+  // The layer's first job is the origin itself; a missing category is not a reason to empty it.
+  console.warn(`ipverse metadata unavailable: ${e.message}`);
+}
+
 const text = gunzipSync(await fetchBytes(SOURCE)).toString("utf8");
 
 /** o1 -> { r: [[start, end, asn]], o: { asn: [country, org] } } */
@@ -102,7 +119,10 @@ for (const line of text.split("\n")) {
       shards.set(o1, shard);
     }
     shard.r.push([Math.max(start, base), Math.min(end, base + 2 ** 24 - 1), Number(asn)]);
-    if (!shard.o[asn]) shard.o[asn] = [country || "", org || ""];
+    if (!shard.o[asn]) {
+      const [category, role] = meta.get(asn) ?? [null, null];
+      shard.o[asn] = [country || "", org || "", category, role];
+    }
     rows++;
   }
 }
@@ -123,6 +143,7 @@ writeFileSync(
     shards: shards.size,
     rows,
     tracked_ranges: tracked.length,
+    metadata_source: METADATA,
   }) + "\n",
 );
 

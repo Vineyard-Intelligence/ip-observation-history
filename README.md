@@ -229,14 +229,17 @@ two keys.
 ## ASN layer
 
 `asn/<first octet>.json` maps every IPv4 range to its origin ASN, country and organization, from
-[iptoasn.com](https://iptoasn.com/) (PDDL 1.0 — public domain dedication, rebuilt there hourly). It is
+[iptoasn.com](https://iptoasn.com/) (PDDL 1.0 — public domain dedication, rebuilt there hourly). The
+ASN's **category** (`isp`, `hosting`, `business`, `education_research`, `government_admin`) and
+**network role** (`tier1_transit` … `stub`) come from
+[ipverse/as-metadata](https://github.com/ipverse/as-metadata) (CC0). It is
 not a source tag: a reader fetches the file for the address's /8 together with the shard, and ranges
 are clipped at /8 boundaries so a short prefix is present in every file it reaches. The layer covers
 only the ranges this dataset tracks — an address no list names is the AS-lookup plugin's question —
 which keeps it at about 1.5 MB instead of the full 23 MB table.
 
 ```
-{"r": [[134744064, 134744319, 15169]], "o": {"15169": ["US", "Google LLC"]}}
+{"r": [[17072128, 17104895, 4766]], "o": {"4766": ["KR", "KIXS-AS-KR-KR - Korea Telecom", "isp", "major_transit"]}}
 ```
 
 ## Record
