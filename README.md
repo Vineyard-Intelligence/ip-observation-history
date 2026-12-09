@@ -54,6 +54,7 @@ bundled snapshot.
 | BufferOver | `bufferover` | <https://raw.githubusercontent.com/MISP/misp-warninglists/main/lists/bufferover-nt-scanning/list.json> |
 | IPIP.net | `ipip` | <https://raw.githubusercontent.com/MISP/misp-warninglists/main/lists/ipip-nt-scanning/list.json> |
 | Qualys | `qualys` | <https://docs.qualys.com/en/pci/merchant/getting_started/check_scanner_ip_addresses.htm> |
+| VirusTotal ASM | `virustotal_asm` | <https://gtidocs.virustotal.com/docs/asm-scan-ranges.md> |
 
 `coalition_intel`, `internet_census`, `check_host_net`, `modat`, `bufferover` and `ipip` are
 [MISP warninglists](https://github.com/MISP/misp-warninglists), published under CC0 1.0.
@@ -121,6 +122,7 @@ bundled snapshot.
 | NordVPN | `nordvpn_entry` | <https://api.nordvpn.com/v2/servers?limit=0> |
 | iCloud Private Relay | `icloud_private_relay` | <https://raw.githubusercontent.com/hroost/icloud-private-relay-iplist/main/ipv4/ipv4-ranges.txt> |
 | Tor exit node | `tor_exit_node` | <https://raw.githubusercontent.com/firehol/blocklist-ipsets/master/tor_exits.ipset> |
+| Tor guard node | `tor_guard_node` | <https://onionoo.torproject.org/details?type=relay&amp;running=true&amp;flag=Guard&amp;fields=or_addresses> |
 | AirVPN | `airvpn_entry` | <https://airvpn.org/api/status/> |
 | Mullvad | `mullvad_entry` | <https://api.mullvad.net/www/relays/all/> |
 | SOCKS proxy | `socks_proxy` | <https://raw.githubusercontent.com/firehol/blocklist-ipsets/master/socks_proxy.ipset> |
@@ -133,7 +135,8 @@ bundled snapshot.
 | Private Internet Access | `pia_ranges` | <https://raw.githubusercontent.com/X4BNet/lists_vpn/main/input/vpn/ips/pia.txt> |
 | ProtonVPN | `protonvpn_ranges` | <https://raw.githubusercontent.com/X4BNet/lists_vpn/main/input/vpn/ips/protonvpn.txt> |
 
-`_entry` values are the providers' own connection endpoints, not their egress addresses.
+`_entry` values are the providers' own connection endpoints, not their egress addresses. The Tor
+guard and exit lists come from the Tor Project, whose metrics data is CC0.
 `pia_ranges` and `protonvpn_ranges` are
 [X4BNet/lists_vpn](https://github.com/X4BNet/lists_vpn) input lists — provider-owned networks, MIT
 licence, © 2024 X4B (Mathew Heard).

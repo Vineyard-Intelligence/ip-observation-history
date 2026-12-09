@@ -200,7 +200,14 @@
     "name": "Qualys",
     "label": "qualys",
     "url": "https://docs.qualys.com/en/pci/merchant/getting_started/check_scanner_ip_addresses.htm",
-    "kind": "html"
+    "kind": "text"
+  },
+  {
+    "bucket": "scanner",
+    "name": "VirusTotal ASM",
+    "label": "virustotal_asm",
+    "url": "https://gtidocs.virustotal.com/docs/asm-scan-ranges.md",
+    "kind": "text"
   },
   {
     "bucket": "c2",
@@ -621,6 +628,13 @@
     "label": "protonvpn_ranges",
     "url": "https://raw.githubusercontent.com/X4BNet/lists_vpn/main/input/vpn/ips/protonvpn.txt",
     "kind": "cidr"
+  },
+  {
+    "bucket": "anonymizer",
+    "name": "Tor guard node",
+    "label": "tor_guard_node",
+    "url": "https://onionoo.torproject.org/details?type=relay&running=true&flag=Guard&fields=or_addresses",
+    "kind": "onionoo"
   },
   {
     "bucket": "bogon",

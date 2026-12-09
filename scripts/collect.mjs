@@ -75,11 +75,19 @@ async function addresses(kind, payload, src = {}) {
     const doc = JSON.parse(payload);
     return (doc[src.key] ?? []).filter((v) => typeof v === "string" && !v.includes(":"));
   }
-  // A docs page: the scanner ranges are the only CIDRs on it, so text extraction is enough and
-  // survives the markup moving around.
-  if (kind === "html") {
+  // A docs page or a plain list: every IPv4 address or CIDR on it is a scanner. Extracting tokens
+  // survives the markup moving around, and a bare address becomes a /32 downstream.
+  if (kind === "text") {
     const text = payload.replace(/<[^>]*>/g, " ");
-    return [...text.matchAll(/\b\d{1,3}(?:\.\d{1,3}){3}\/\d{1,2}\b/g)].map((m) => m[0]);
+    return [...text.matchAll(/\b\d{1,3}(?:\.\d{1,3}){3}(?:\/\d{1,2})?\b/g)].map((m) => m[0]);
+  }
+  // Onionoo: Tor relays with their OR addresses ("1.2.3.4:443"; IPv6 in brackets).
+  if (kind === "onionoo") {
+    const doc = JSON.parse(payload);
+    return (doc.relays ?? [])
+      .flatMap((r) => r.or_addresses ?? [])
+      .filter((a) => typeof a === "string" && !a.startsWith("["))
+      .map((a) => a.slice(0, a.lastIndexOf(":")));
   }
   if (kind === "airvpn") {
     const doc = JSON.parse(payload);
