@@ -480,14 +480,14 @@
     "name": "NordVPN",
     "label": "nordvpn_entry",
     "url": "https://api.nordvpn.com/v2/servers?limit=0",
-    "kind": "json"
+    "kind": "nordvpn"
   },
   {
     "bucket": "anonymizer",
     "name": "Mullvad",
     "label": "mullvad_entry",
     "url": "https://api.mullvad.net/www/relays/all/",
-    "kind": "json"
+    "kind": "mullvad"
   },
   {
     "bucket": "anonymizer",
@@ -501,21 +501,21 @@
     "name": "Privado",
     "label": "privado_entry",
     "url": "https://privadovpn.com/apps/servers_export.json",
-    "kind": "json"
+    "kind": "privado"
   },
   {
     "bucket": "anonymizer",
     "name": "Surfshark",
     "label": "surfshark_entry",
     "url": "https://api.surfshark.com/v4/server/clusters/generic",
-    "kind": "json"
+    "kind": "surfshark"
   },
   {
     "bucket": "anonymizer",
     "name": "IVPN",
     "label": "ivpn_entry",
     "url": "https://api.ivpn.net/v4/servers/stats",
-    "kind": "json"
+    "kind": "ivpn"
   },
   {
     "bucket": "anonymizer",

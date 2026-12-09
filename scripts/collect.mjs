@@ -5,8 +5,10 @@
 //
 // Times are DAYS, not timestamps: an entry's first_seen is the day it first appeared in a collection,
 // so a delayed cron shifts a date by one at worst instead of corrupting an interval.
-import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync, mkdtempSync, rmSync, existsSync } from "node:fs";
 import { execFileSync } from "node:child_process";
+import { promises as dns } from "node:dns";
+import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -56,7 +58,7 @@ const lines = (text) =>
     .map((l) => l.trim())
     .filter((l) => l && !l.startsWith("#") && !l.startsWith(";"));
 
-function addresses(kind, payload) {
+async function addresses(kind, payload) {
   if (kind === "cidr") return lines(payload);
   if (kind === "ips") return lines(payload).map((ip) => `${ip}/32`);
   if (kind === "prefixes") {
@@ -70,7 +72,64 @@ function addresses(kind, payload) {
       .filter(Boolean)
       .map((ip) => `${ip}/32`);
   }
+  // VPN providers. The first three publish addresses; the rest publish hostnames, which only a
+  // resolver can turn into an address — the pack used to do that at build time, this is the one
+  // place that fetches them now.
+  if (kind === "nordvpn") return jsonValues(payload, (d) => (d.servers ?? []).map((s) => s?.station));
+  if (kind === "mullvad") return jsonValues(payload, (d) => (Array.isArray(d) ? d : []).map((r) => r?.ipv4_addr_in));
+  if (kind === "privado") return jsonValues(payload, (d) => (d.servers ?? []).map((s) => s?.ip));
+  if (kind === "surfshark")
+    return resolveAll(jsonValues(payload, (d) => (Array.isArray(d) ? d : []).map((c) => c?.connectionName)));
+  if (kind === "ivpn")
+    return resolveAll(
+      jsonValues(payload, (d) => (d.servers ?? []).flatMap((s) => Object.values(s?.hostnames ?? {}))),
+    );
+  if (kind === "ovpnzip") return resolveAll(ovpnRemotes(payload));
   return [];
+}
+
+/** The string values one JSON shape carries, deduplicated. */
+function jsonValues(payload, pick) {
+  return [...new Set(pick(JSON.parse(payload)).filter((v) => typeof v === "string" && v))];
+}
+
+/** Hostnames → IPv4 addresses. A hostname that no longer resolves is normal in these lists. */
+async function resolveAll(hostnames, concurrency = 8) {
+  const out = new Set();
+  const queue = [...new Set(hostnames)];
+  const worker = async () => {
+    while (queue.length) {
+      const host = queue.shift();
+      try {
+        for (const ip of await dns.resolve4(host)) out.add(ip);
+      } catch {
+        // dead endpoint, not a failed collection
+      }
+    }
+  };
+  await Promise.all(Array.from({ length: concurrency }, worker));
+  return [...out];
+}
+
+/** `remote <host> <port>` from every .ovpn in the archive. */
+function ovpnRemotes(buffer) {
+  const dir = mkdtempSync(join(tmpdir(), "vpn-archive-"));
+  const zip = join(dir, "archive.zip");
+  try {
+    writeFileSync(zip, buffer);
+    const text = execFileSync("unzip", ["-p", zip, "*.ovpn"], {
+      encoding: "utf8",
+      maxBuffer: 64 * 1024 * 1024,
+    });
+    return text
+      .split("\n")
+      .map((l) => l.trim())
+      .filter((l) => l.startsWith("remote "))
+      .map((l) => l.split(/\s+/)[1])
+      .filter(Boolean);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
 }
 
 /**
@@ -99,6 +158,20 @@ async function fetchText(url, tries = 3) {
       const r = await fetch(url, { headers: { "user-agent": "ip-classification-history/1.0" } });
       if (!r.ok) throw new Error(`HTTP ${r.status}`);
       return await r.text();
+    } catch (e) {
+      if (i === tries - 1) throw new Error(`${url}: ${e.message}`);
+      await new Promise((res) => setTimeout(res, 1500 * (i + 1)));
+    }
+  }
+}
+
+/** The same, as bytes: two providers publish a zip of .ovpn files, not text. */
+async function fetchBytes(url, tries = 3) {
+  for (let i = 0; i < tries; i++) {
+    try {
+      const r = await fetch(url, { headers: { "user-agent": "ip-classification-history/1.0" } });
+      if (!r.ok) throw new Error(`HTTP ${r.status}`);
+      return Buffer.from(await r.arrayBuffer());
     } catch (e) {
       if (i === tries - 1) throw new Error(`${url}: ${e.message}`);
       await new Promise((res) => setTimeout(res, 1500 * (i + 1)));
@@ -140,9 +213,9 @@ async function main() {
     while (queue.length) {
       const src = queue.shift();
       try {
-        const text = await fetchText(src.url);
+        const payload = src.kind === "ovpnzip" ? await fetchBytes(src.url) : await fetchText(src.url);
         const set = new Set();
-        for (const a of addresses(src.kind, text)) {
+        for (const a of await addresses(src.kind, payload)) {
           const cidr = toCidr(a);
           if (cidr) set.add(cidr);
         }
