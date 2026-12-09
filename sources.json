@@ -1,153 +1,153 @@
 [
   {
-    "bucket": "scanners",
+    "bucket": "scanner",
     "name": "Shodan",
     "label": "shodan",
     "url": "https://raw.githubusercontent.com/OpenFilters/internet-scanners/main/cidr/shodan_v4.txt",
     "kind": "cidr"
   },
   {
-    "bucket": "scanners",
+    "bucket": "scanner",
     "name": "Censys",
     "label": "censys",
     "url": "https://raw.githubusercontent.com/OpenFilters/internet-scanners/main/cidr/censys_v4.txt",
     "kind": "cidr"
   },
   {
-    "bucket": "scanners",
+    "bucket": "scanner",
     "name": "Tenable",
     "label": "tenable",
     "url": "https://raw.githubusercontent.com/OpenFilters/internet-scanners/main/cidr/tenableasm_v4.txt",
     "kind": "cidr"
   },
   {
-    "bucket": "scanners",
+    "bucket": "scanner",
     "name": "BinaryEdge",
     "label": "binaryedge",
     "url": "https://raw.githubusercontent.com/OpenFilters/internet-scanners/main/cidr/binaryedge_v4.txt",
     "kind": "cidr"
   },
   {
-    "bucket": "scanners",
+    "bucket": "scanner",
     "name": "Stretchoid",
     "label": "stretchoid",
     "url": "https://raw.githubusercontent.com/OpenFilters/internet-scanners/main/cidr/strechoid_v4.txt",
     "kind": "cidr"
   },
   {
-    "bucket": "scanners",
+    "bucket": "scanner",
     "name": "Hunter",
     "label": "hunter",
     "url": "https://raw.githubusercontent.com/OpenFilters/internet-scanners/main/cidr/hunter_v4.txt",
     "kind": "cidr"
   },
   {
-    "bucket": "scanners",
+    "bucket": "scanner",
     "name": "Quake",
     "label": "quake",
     "url": "https://raw.githubusercontent.com/OpenFilters/internet-scanners/main/cidr/quake_v4.txt",
     "kind": "cidr"
   },
   {
-    "bucket": "scanners",
+    "bucket": "scanner",
     "name": "FOFA",
     "label": "fofa",
     "url": "https://raw.githubusercontent.com/OpenFilters/internet-scanners/main/cidr/fofa_v4.txt",
     "kind": "cidr"
   },
   {
-    "bucket": "scanners",
+    "bucket": "scanner",
     "name": "ZoomEye",
     "label": "zoomeye",
     "url": "https://raw.githubusercontent.com/OpenFilters/internet-scanners/main/cidr/zoomeye_v4.txt",
     "kind": "cidr"
   },
   {
-    "bucket": "scanners",
+    "bucket": "scanner",
     "name": "LeakIX",
     "label": "leakix",
     "url": "https://raw.githubusercontent.com/OpenFilters/internet-scanners/main/cidr/leakix_v4.txt",
     "kind": "cidr"
   },
   {
-    "bucket": "scanners",
+    "bucket": "scanner",
     "name": "Netlas",
     "label": "netlas",
     "url": "https://raw.githubusercontent.com/OpenFilters/internet-scanners/main/cidr/netlas_v4.txt",
     "kind": "cidr"
   },
   {
-    "bucket": "scanners",
+    "bucket": "scanner",
     "name": "ONYPHE",
     "label": "onyphe",
     "url": "https://raw.githubusercontent.com/OpenFilters/internet-scanners/main/cidr/onyphe_v4.txt",
     "kind": "cidr"
   },
   {
-    "bucket": "scanners",
+    "bucket": "scanner",
     "name": "Criminal IP",
     "label": "criminal_ip",
     "url": "https://raw.githubusercontent.com/OpenFilters/internet-scanners/main/cidr/criminalip_v4.txt",
     "kind": "cidr"
   },
   {
-    "bucket": "scanners",
+    "bucket": "scanner",
     "name": "Bitsight",
     "label": "bitsight",
     "url": "https://raw.githubusercontent.com/OpenFilters/internet-scanners/main/cidr/bitsight_v4.txt",
     "kind": "cidr"
   },
   {
-    "bucket": "scanners",
+    "bucket": "scanner",
     "name": "Palo Alto Expanse",
     "label": "palo_alto_expanse",
     "url": "https://raw.githubusercontent.com/OpenFilters/internet-scanners/main/cidr/paloaltonetworks_v4.txt",
     "kind": "cidr"
   },
   {
-    "bucket": "scanners",
+    "bucket": "scanner",
     "name": "Recorded Future",
     "label": "recorded_future",
     "url": "https://raw.githubusercontent.com/OpenFilters/internet-scanners/main/cidr/recordedfuture_v4.txt",
     "kind": "cidr"
   },
   {
-    "bucket": "scanners",
+    "bucket": "scanner",
     "name": "Mandiant",
     "label": "mandiant",
     "url": "https://raw.githubusercontent.com/OpenFilters/internet-scanners/main/cidr/mandiantasm_v4.txt",
     "kind": "cidr"
   },
   {
-    "bucket": "scanners",
+    "bucket": "scanner",
     "name": "Group-IB",
     "label": "group_ib",
     "url": "https://raw.githubusercontent.com/OpenFilters/internet-scanners/main/cidr/groupib_v4.txt",
     "kind": "cidr"
   },
   {
-    "bucket": "scanners",
+    "bucket": "scanner",
     "name": "VirusTotal",
     "label": "virustotal",
     "url": "https://raw.githubusercontent.com/OpenFilters/internet-scanners/main/cidr/virustotal_v4.txt",
     "kind": "cidr"
   },
   {
-    "bucket": "scanners",
+    "bucket": "scanner",
     "name": "Intrinsec",
     "label": "intrinsec",
     "url": "https://raw.githubusercontent.com/OpenFilters/internet-scanners/main/cidr/intrinsec_v4.txt",
     "kind": "cidr"
   },
   {
-    "bucket": "scanners",
+    "bucket": "scanner",
     "name": "Shadowserver",
     "label": "shadowserver",
     "url": "https://raw.githubusercontent.com/OpenFilters/internet-scanners/main/cidr/shadowserver_v4.txt",
     "kind": "cidr"
   },
   {
-    "bucket": "scanners",
+    "bucket": "scanner",
     "name": "Rapid7",
     "label": "rapid7",
     "url": "https://raw.githubusercontent.com/OpenFilters/internet-scanners/main/cidr/rapid7_v4.txt",
@@ -406,70 +406,70 @@
     "kind": "ips"
   },
   {
-    "bucket": "bots",
+    "bucket": "crawler",
     "name": "Googlebot",
     "label": "googlebot",
     "url": "https://developers.google.com/static/search/apis/ipranges/googlebot.json",
     "kind": "prefixes"
   },
   {
-    "bucket": "bots",
+    "bucket": "crawler",
     "name": "Google Special Crawlers",
     "label": "google_special_crawlers",
     "url": "https://developers.google.com/static/search/apis/ipranges/special-crawlers.json",
     "kind": "prefixes"
   },
   {
-    "bucket": "bots",
+    "bucket": "crawler",
     "name": "Google User-Triggered",
     "label": "google_user_triggered",
     "url": "https://developers.google.com/static/search/apis/ipranges/user-triggered-fetchers.json",
     "kind": "prefixes"
   },
   {
-    "bucket": "bots",
+    "bucket": "crawler",
     "name": "Bingbot",
     "label": "bingbot",
     "url": "https://www.bing.com/toolbox/bingbot.json",
     "kind": "prefixes"
   },
   {
-    "bucket": "bots",
+    "bucket": "crawler",
     "name": "Applebot",
     "label": "applebot",
     "url": "https://search.developer.apple.com/applebot.json",
     "kind": "prefixes"
   },
   {
-    "bucket": "bots",
+    "bucket": "crawler",
     "name": "GPTBot",
     "label": "gptbot",
     "url": "https://openai.com/gptbot.json",
     "kind": "prefixes"
   },
   {
-    "bucket": "bots",
+    "bucket": "crawler",
     "name": "OAI-SearchBot",
     "label": "oai_searchbot",
     "url": "https://openai.com/searchbot.json",
     "kind": "prefixes"
   },
   {
-    "bucket": "bots",
+    "bucket": "crawler",
     "name": "ChatGPT-User",
     "label": "chatgpt_user",
     "url": "https://openai.com/chatgpt-user.json",
     "kind": "prefixes"
   },
   {
-    "bucket": "bots",
+    "bucket": "crawler",
     "name": "ClaudeBot",
     "label": "claudebot",
     "url": "https://claude.com/crawling/bots.json",
     "kind": "prefixes"
   },
   {
-    "bucket": "bots",
+    "bucket": "crawler",
     "name": "PerplexityBot",
     "label": "perplexitybot",
     "url": "https://www.perplexity.com/perplexitybot.json",
