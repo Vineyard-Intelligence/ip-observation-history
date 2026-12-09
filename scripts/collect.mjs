@@ -58,7 +58,7 @@ const lines = (text) =>
     .map((l) => l.trim())
     .filter((l) => l && !l.startsWith("#") && !l.startsWith(";"));
 
-async function addresses(kind, payload) {
+async function addresses(kind, payload, src = {}) {
   if (kind === "cidr") return lines(payload);
   if (kind === "ips") return lines(payload).map((ip) => `${ip}/32`);
   if (kind === "prefixes") {
@@ -69,6 +69,17 @@ async function addresses(kind, payload) {
   if (kind === "misp") {
     const doc = JSON.parse(payload);
     return (doc.list ?? []).filter((v) => typeof v === "string");
+  }
+  // api.github.com/meta: one array per service; `key` picks the one this source claims.
+  if (kind === "github_meta") {
+    const doc = JSON.parse(payload);
+    return (doc[src.key] ?? []).filter((v) => typeof v === "string" && !v.includes(":"));
+  }
+  // A docs page: the scanner ranges are the only CIDRs on it, so text extraction is enough and
+  // survives the markup moving around.
+  if (kind === "html") {
+    const text = payload.replace(/<[^>]*>/g, " ");
+    return [...text.matchAll(/\b\d{1,3}(?:\.\d{1,3}){3}\/\d{1,2}\b/g)].map((m) => m[0]);
   }
   if (kind === "airvpn") {
     const doc = JSON.parse(payload);
@@ -225,7 +236,7 @@ async function main() {
             ? await fetchBytes(src.url)
             : await fetchText(src.url);
         const set = new Set();
-        for (const a of await addresses(src.kind, payload)) {
+        for (const a of await addresses(src.kind, payload, src)) {
           const cidr = toCidr(a);
           if (cidr) set.add(cidr);
         }

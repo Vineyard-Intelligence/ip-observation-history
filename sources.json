@@ -196,6 +196,13 @@
     "kind": "misp"
   },
   {
+    "bucket": "scanner",
+    "name": "Qualys",
+    "label": "qualys",
+    "url": "https://docs.qualys.com/en/pci/merchant/getting_started/check_scanner_ip_addresses.htm",
+    "kind": "html"
+  },
+  {
     "bucket": "c2",
     "name": "Cobalt Strike",
     "label": "cobalt_strike",
@@ -645,5 +652,21 @@
     "url": "https://github.com/Vineyard-Intelligence/ip-observation-history/blob/main/data/kr-isp/lgu.txt",
     "file": "data/kr-isp/lgu.txt",
     "kind": "cidr"
+  },
+  {
+    "bucket": "shared_runner",
+    "name": "GitHub Actions",
+    "label": "github_actions",
+    "url": "https://api.github.com/meta",
+    "kind": "github_meta",
+    "key": "actions"
+  },
+  {
+    "bucket": "shared_runner",
+    "name": "GitHub Codespaces",
+    "label": "github_codespaces",
+    "url": "https://api.github.com/meta",
+    "kind": "github_meta",
+    "key": "codespaces"
   }
 ]

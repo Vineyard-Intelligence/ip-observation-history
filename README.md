@@ -53,6 +53,7 @@ bundled snapshot.
 | MODAT | `modat` | <https://raw.githubusercontent.com/MISP/misp-warninglists/main/lists/modat-scanner/list.json> |
 | BufferOver | `bufferover` | <https://raw.githubusercontent.com/MISP/misp-warninglists/main/lists/bufferover-nt-scanning/list.json> |
 | IPIP.net | `ipip` | <https://raw.githubusercontent.com/MISP/misp-warninglists/main/lists/ipip-nt-scanning/list.json> |
+| Qualys | `qualys` | <https://docs.qualys.com/en/pci/merchant/getting_started/check_scanner_ip_addresses.htm> |
 
 `coalition_intel`, `internet_census`, `check_host_net`, `modat`, `bufferover` and `ipip` are
 [MISP warninglists](https://github.com/MISP/misp-warninglists), published under CC0 1.0.
@@ -149,6 +150,17 @@ Company-level address space for the three Korean carriers. These are snapshots, 
 ranges change rarely, and their original source is not identifiable, so they live in the repository
 and the collector reads the file. An `isp` value says the address is inside that carrier's announced
 space — ownership, not behaviour.
+
+### Shared runners
+
+| Name | Value | Source |
+|---|---|---|
+| GitHub Actions | `github_actions` | <https://api.github.com/meta> |
+| GitHub Codespaces | `github_codespaces` | <https://api.github.com/meta> |
+
+Addresses GitHub publishes for Actions and Codespaces. They are shared: any workflow or dev container
+runs on one, so an address here is not the actor's own infrastructure. `pages` and `hooks` are left
+out — those are GitHub's own serving and webhook addresses, not somewhere an attacker runs code.
 
 ### Non-routable
 

@@ -21,7 +21,7 @@ const ROOT = dirname(dirname(fileURLToPath(import.meta.url)));
 const STATE_DIR = join(ROOT, "state");
 const OUT_DIR = join(ROOT, "shards");
 const INDEX = join(ROOT, "index.json");
-const BUCKETS = ["scanner", "c2", "crawler", "anonymizer", "bogon", "offensive_agent", "isp"];
+const BUCKETS = ["scanner", "c2", "crawler", "anonymizer", "bogon", "offensive_agent", "isp", "shared_runner"];
 
 const toInt = (a) => {
   const o = a.split(".").map(Number);
