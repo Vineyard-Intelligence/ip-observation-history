@@ -64,7 +64,7 @@ rmSync(OUT, { recursive: true, force: true });
 mkdirSync(OUT, { recursive: true });
 
 for (const [o1, shard] of [...shards.entries()].sort((a, b) => a[0] - b[0])) {
-  writeFileSync(join(OUT, `${String(o1).padStart(3, "0")}.json`), JSON.stringify({ b: BUILT, r: shard.r, o: shard.o }) + "\n");
+  writeFileSync(join(OUT, `${String(o1).padStart(3, "0")}.json`), JSON.stringify({ r: shard.r, o: shard.o }) + "\n");
 }
 
 writeFileSync(

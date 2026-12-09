@@ -234,7 +234,7 @@ not a source tag: a reader fetches the file for the address's /8 together with t
 are clipped at /8 boundaries so a short prefix is present in every file it reaches.
 
 ```
-{"b": 1796816602, "r": [[134744064, 134744319, 15169]], "o": {"15169": ["US", "Google LLC"]}}
+{"r": [[134744064, 134744319, 15169]], "o": {"15169": ["US", "Google LLC"]}}
 ```
 
 ## Record
