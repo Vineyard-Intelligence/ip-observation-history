@@ -644,27 +644,27 @@
     "kind": "cidr"
   },
   {
-    "bucket": "isp",
+    "bucket": "carrier",
     "name": "Mobile Carrier (KT)",
-    "label": "kt",
-    "url": "https://github.com/Vineyard-Intelligence/ip-observation-history/blob/main/data/kr-isp/kt.txt",
-    "file": "data/kr-isp/kt.txt",
+    "label": "kr-kt",
+    "url": "https://github.com/Vineyard-Intelligence/ip-observation-history/blob/main/data/carrier/kt.txt",
+    "file": "data/carrier/kt.txt",
     "kind": "cidr"
   },
   {
-    "bucket": "isp",
+    "bucket": "carrier",
     "name": "Mobile Carrier (SKT)",
-    "label": "skt",
-    "url": "https://github.com/Vineyard-Intelligence/ip-observation-history/blob/main/data/kr-isp/skt.txt",
-    "file": "data/kr-isp/skt.txt",
+    "label": "kr-skt",
+    "url": "https://github.com/Vineyard-Intelligence/ip-observation-history/blob/main/data/carrier/skt.txt",
+    "file": "data/carrier/skt.txt",
     "kind": "cidr"
   },
   {
-    "bucket": "isp",
+    "bucket": "carrier",
     "name": "Mobile Carrier (LGU+)",
-    "label": "lgu",
-    "url": "https://github.com/Vineyard-Intelligence/ip-observation-history/blob/main/data/kr-isp/lgu.txt",
-    "file": "data/kr-isp/lgu.txt",
+    "label": "kr-lgu",
+    "url": "https://github.com/Vineyard-Intelligence/ip-observation-history/blob/main/data/carrier/lgu.txt",
+    "file": "data/carrier/lgu.txt",
     "kind": "cidr"
   },
   {

@@ -141,18 +141,18 @@ guard and exit lists come from the Tor Project, whose metrics data is CC0.
 [X4BNet/lists_vpn](https://github.com/X4BNet/lists_vpn) input lists — provider-owned networks, MIT
 licence, © 2024 X4B (Mathew Heard).
 
-### ISP (Korea)
+### Mobile carriers (Korea)
 
 | Name | Value | Source |
 |---|---|---|
-| Mobile Carrier (KT) | `kt` | `data/kr-isp/kt.txt` |
-| Mobile Carrier (SKT) | `skt` | `data/kr-isp/skt.txt` |
-| Mobile Carrier (LGU+) | `lgu` | `data/kr-isp/lgu.txt` |
+| Mobile Carrier (KT) | `kr-kt` | `data/carrier/kt.txt` |
+| Mobile Carrier (SKT) | `kr-skt` | `data/carrier/skt.txt` |
+| Mobile Carrier (LGU+) | `kr-lgu` | `data/carrier/lgu.txt` |
 
 Company-level address space for the three Korean carriers. These are snapshots, not fetches: the
 ranges change rarely, and their original source is not identifiable, so they live in the repository
-and the collector reads the file. An `isp` value says the address is inside that carrier's announced
-space — ownership, not behaviour.
+and the collector reads the file. A `carrier` value says the address is inside that carrier's
+announced space — ownership, not behaviour.
 
 ### Shared runners
 
