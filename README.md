@@ -121,8 +121,8 @@ bundled snapshot.
 |---|---|---|
 | NordVPN | `nordvpn_entry` | <https://api.nordvpn.com/v2/servers?limit=0> |
 | iCloud Private Relay | `icloud_private_relay` | <https://raw.githubusercontent.com/hroost/icloud-private-relay-iplist/main/ipv4/ipv4-ranges.txt> |
-| Tor exit node | `tor_exit_node` | <https://raw.githubusercontent.com/firehol/blocklist-ipsets/master/tor_exits.ipset> |
-| Tor guard node | `tor_guard_node` | <https://onionoo.torproject.org/details?type=relay&amp;running=true&amp;flag=Guard&amp;fields=or_addresses> |
+| Tor exit | `tor_exit` | <https://raw.githubusercontent.com/firehol/blocklist-ipsets/master/tor_exits.ipset> |
+| Tor entry | `tor_entry` | <https://onionoo.torproject.org/details?type=relay&amp;running=true&amp;flag=Guard&amp;fields=or_addresses> |
 | AirVPN | `airvpn_entry` | <https://airvpn.org/api/status/> |
 | Mullvad | `mullvad_entry` | <https://api.mullvad.net/www/relays/all/> |
 | SOCKS proxy | `socks_proxy` | <https://raw.githubusercontent.com/firehol/blocklist-ipsets/master/socks_proxy.ipset> |
@@ -136,7 +136,7 @@ bundled snapshot.
 | ProtonVPN | `protonvpn_ranges` | <https://raw.githubusercontent.com/X4BNet/lists_vpn/main/input/vpn/ips/protonvpn.txt> |
 
 `_entry` values are the providers' own connection endpoints, not their egress addresses. The Tor
-guard and exit lists come from the Tor Project, whose metrics data is CC0.
+entry (guard) and exit lists come from the Tor Project, whose metrics data is CC0.
 `pia_ranges` and `protonvpn_ranges` are
 [X4BNet/lists_vpn](https://github.com/X4BNet/lists_vpn) input lists — provider-owned networks, MIT
 licence, © 2024 X4B (Mathew Heard).

@@ -596,8 +596,8 @@
   },
   {
     "bucket": "anonymizer",
-    "name": "Tor exit node",
-    "label": "tor_exit_node",
+    "name": "Tor exit",
+    "label": "tor_exit",
     "url": "https://raw.githubusercontent.com/firehol/blocklist-ipsets/master/tor_exits.ipset",
     "kind": "cidr"
   },
@@ -631,8 +631,8 @@
   },
   {
     "bucket": "anonymizer",
-    "name": "Tor guard node",
-    "label": "tor_guard_node",
+    "name": "Tor entry",
+    "label": "tor_entry",
     "url": "https://onionoo.torproject.org/details?type=relay&running=true&flag=Guard&fields=or_addresses",
     "kind": "onionoo"
   },
