@@ -621,5 +621,29 @@
     "label": "unallocated_bogon",
     "url": "https://www.team-cymru.org/Services/Bogons/fullbogons-ipv4.txt",
     "kind": "cidr"
+  },
+  {
+    "bucket": "isp",
+    "name": "KT",
+    "label": "kt",
+    "url": "https://github.com/Vineyard-Intelligence/ip-observation-history/blob/main/data/kr-isp/kt.txt",
+    "file": "data/kr-isp/kt.txt",
+    "kind": "cidr"
+  },
+  {
+    "bucket": "isp",
+    "name": "SK",
+    "label": "sk",
+    "url": "https://github.com/Vineyard-Intelligence/ip-observation-history/blob/main/data/kr-isp/sk.txt",
+    "file": "data/kr-isp/sk.txt",
+    "kind": "cidr"
+  },
+  {
+    "bucket": "isp",
+    "name": "LG U+",
+    "label": "lgu",
+    "url": "https://github.com/Vineyard-Intelligence/ip-observation-history/blob/main/data/kr-isp/lgu.txt",
+    "file": "data/kr-isp/lgu.txt",
+    "kind": "cidr"
   }
 ]

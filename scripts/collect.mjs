@@ -204,6 +204,7 @@ async function main() {
   const tips = new Map();
   const parse = (url) => url.match(/raw\.githubusercontent\.com\/([^/]+\/[^/]+)\/([^/]+)\//);
   for (const src of SOURCES) {
+    if (src.file) continue; // read from the repository, no commit to pin
     const m = parse(src.url);
     if (!m) continue;
     const key = `${m[1]}@${m[2]}`;
@@ -218,7 +219,11 @@ async function main() {
     while (queue.length) {
       const src = queue.shift();
       try {
-        const payload = src.kind === "ovpnzip" ? await fetchBytes(src.url) : await fetchText(src.url);
+        const payload = src.file
+          ? readFileSync(join(ROOT, src.file), "utf8")
+          : src.kind === "ovpnzip"
+            ? await fetchBytes(src.url)
+            : await fetchText(src.url);
         const set = new Set();
         for (const a of await addresses(src.kind, payload)) {
           const cidr = toCidr(a);

@@ -137,6 +137,19 @@ bundled snapshot.
 [X4BNet/lists_vpn](https://github.com/X4BNet/lists_vpn) input lists — provider-owned networks, MIT
 licence, © 2024 X4B (Mathew Heard).
 
+### ISP (Korea)
+
+| Name | Value | Source |
+|---|---|---|
+| KT | `kt` | `data/kr-isp/kt.txt` |
+| SK | `sk` | `data/kr-isp/sk.txt` |
+| LG U+ | `lgu` | `data/kr-isp/lgu.txt` |
+
+Company-level address space for the three Korean carriers. These are snapshots, not fetches: the
+ranges change rarely, and their original source is not identifiable, so they live in the repository
+and the collector reads the file. An `isp` value says the address is inside that carrier's announced
+space — ownership, not behaviour.
+
 ### Non-routable
 
 | Name | Value | Source |
@@ -230,6 +243,7 @@ shards/        lookup shards, keyed by the address's first octet (/8)
 index.json     source URLs, display names, shard list, empty-/8 bitmap
 deltas/        per-day changes
 archive/       rows dormant longer than the retention window
+data/          local snapshots a source is read from (Korean carrier ranges)
 ```
 
 A lookup fetches exactly one shard:
