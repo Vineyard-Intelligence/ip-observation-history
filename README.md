@@ -145,9 +145,9 @@ licence, © 2024 X4B (Mathew Heard).
 
 | Name | Value | Source |
 |---|---|---|
-| KT | `kt` | `data/kr-isp/kt.txt` |
-| SK | `sk` | `data/kr-isp/sk.txt` |
-| LG U+ | `lgu` | `data/kr-isp/lgu.txt` |
+| Mobile Carrier (KT) | `kt` | `data/kr-isp/kt.txt` |
+| Mobile Carrier (SKT) | `skt` | `data/kr-isp/skt.txt` |
+| Mobile Carrier (LGU+) | `lgu` | `data/kr-isp/lgu.txt` |
 
 Company-level address space for the three Korean carriers. These are snapshots, not fetches: the
 ranges change rarely, and their original source is not identifiable, so they live in the repository

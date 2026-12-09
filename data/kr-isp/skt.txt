@@ -1,4 +1,4 @@
-# SK address space, company level. Compiled 2026-12-09 from public
+# SKT address space, company level. Compiled 2026-12-09 from public
 # routing data; these ranges change rarely, so this is a snapshot, not a fetch.
 1.224.0.0/19
 1.224.32.0/22

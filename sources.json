@@ -645,7 +645,7 @@
   },
   {
     "bucket": "isp",
-    "name": "KT",
+    "name": "Mobile Carrier (KT)",
     "label": "kt",
     "url": "https://github.com/Vineyard-Intelligence/ip-observation-history/blob/main/data/kr-isp/kt.txt",
     "file": "data/kr-isp/kt.txt",
@@ -653,15 +653,15 @@
   },
   {
     "bucket": "isp",
-    "name": "SK",
-    "label": "sk",
-    "url": "https://github.com/Vineyard-Intelligence/ip-observation-history/blob/main/data/kr-isp/sk.txt",
-    "file": "data/kr-isp/sk.txt",
+    "name": "Mobile Carrier (SKT)",
+    "label": "skt",
+    "url": "https://github.com/Vineyard-Intelligence/ip-observation-history/blob/main/data/kr-isp/skt.txt",
+    "file": "data/kr-isp/skt.txt",
     "kind": "cidr"
   },
   {
     "bucket": "isp",
-    "name": "LG U+",
+    "name": "Mobile Carrier (LGU+)",
     "label": "lgu",
     "url": "https://github.com/Vineyard-Intelligence/ip-observation-history/blob/main/data/kr-isp/lgu.txt",
     "file": "data/kr-isp/lgu.txt",
