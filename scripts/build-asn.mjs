@@ -9,13 +9,14 @@
 // The source is iptoasn.com (PDDL 1.0, public domain dedication), rebuilt hourly upstream. Ranges
 // are clipped at /8 boundaries: a prefix shorter than /8 would otherwise be missing from the file
 // its second half lands in.
-import { writeFileSync, mkdirSync, rmSync } from "node:fs";
+import { writeFileSync, mkdirSync, rmSync, readFileSync, readdirSync } from "node:fs";
 import { gunzipSync } from "node:zlib";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ROOT = dirname(dirname(fileURLToPath(import.meta.url)));
 const OUT = join(ROOT, "asn");
+const STATE_DIR = join(ROOT, "state");
 const SOURCE = "https://iptoasn.com/data/ip2asn-v4-u32.tsv.gz";
 const LICENSE = "PDDL 1.0 (public domain dedication)";
 const BUILT = Math.floor(Date.now() / 1000);
@@ -35,6 +36,50 @@ async function fetchBytes(url, tries = 4) {
   }
 }
 
+const toInt = (addr) => {
+  const o = addr.split(".").map(Number);
+  return ((o[0] << 24) >>> 0) + (o[1] << 16) + (o[2] << 8) + o[3];
+};
+
+// The layer covers the addresses this dataset tracks: an address no list names is the AS-lookup
+// plugin's question, not this repository's. An upstream range is kept when it overlaps any tracked
+// range, so a matched address always finds its ASN.
+const intervals = [];
+for (const file of readdirSync(STATE_DIR).filter((f) => f.endsWith(".json"))) {
+  const state = JSON.parse(readFileSync(join(STATE_DIR, file), "utf8"));
+  for (const source of Object.values(state.sources ?? {})) {
+    for (const cidr of Object.keys(source.entries ?? {})) {
+      const [addr, bitsRaw] = cidr.split("/");
+      const bits = Number(bitsRaw ?? 32);
+      if (!Number.isInteger(bits) || bits < 0 || bits > 32) continue;
+      const start = toInt(addr);
+      intervals.push([start, start + 2 ** (32 - bits) - 1]);
+    }
+  }
+}
+intervals.sort((a, b) => a[0] - b[0]);
+const tracked = [];
+for (const [start, end] of intervals) {
+  const last = tracked[tracked.length - 1];
+  if (last && start <= last[1] + 1) last[1] = Math.max(last[1], end);
+  else tracked.push([start, end]);
+}
+const trackedStarts = tracked.map(([start]) => start);
+const isTracked = (start, end) => {
+  let lo = 0;
+  let hi = trackedStarts.length - 1;
+  let hit = -1;
+  while (lo <= hi) {
+    const mid = (lo + hi) >> 1;
+    if (trackedStarts[mid] <= end) {
+      hit = mid;
+      lo = mid + 1;
+    } else hi = mid - 1;
+  }
+  return hit >= 0 && tracked[hit][0] <= end && tracked[hit][1] >= start;
+};
+if (!tracked.length) console.warn("no tracked ranges in state/ — keeping the whole layer");
+
 const text = gunzipSync(await fetchBytes(SOURCE)).toString("utf8");
 
 /** o1 -> { r: [[start, end, asn]], o: { asn: [country, org] } } */
@@ -48,6 +93,7 @@ for (const line of text.split("\n")) {
   const end = Number(endRaw);
   // ASN 0 is iptoasn's "not routed": an origin that does not exist is not an origin.
   if (!Number.isInteger(start) || !Number.isInteger(end) || !asn || Number(asn) === 0) continue;
+  if (tracked.length && !isTracked(start, end)) continue;
   for (let o1 = start >>> 24; o1 <= end >>> 24; o1++) {
     const base = o1 * 2 ** 24;
     let shard = shards.get(o1);
@@ -70,7 +116,14 @@ for (const [o1, shard] of [...shards.entries()].sort((a, b) => a[0] - b[0])) {
 
 writeFileSync(
   join(OUT, "index.json"),
-  JSON.stringify({ built_at: BUILT, source: SOURCE, license: LICENSE, shards: shards.size, rows }) + "\n",
+  JSON.stringify({
+    built_at: BUILT,
+    source: SOURCE,
+    license: LICENSE,
+    shards: shards.size,
+    rows,
+    tracked_ranges: tracked.length,
+  }) + "\n",
 );
 
 const bytes = [...shards.values()].reduce((n, s) => n + JSON.stringify(s).length, 0);
