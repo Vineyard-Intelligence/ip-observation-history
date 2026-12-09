@@ -7,10 +7,14 @@ a plugin.
 ## Data sources
 
 The same sources the [IP Classification](https://github.com/Vineyard-Intelligence/pluginpack-ip-classification)
-pack uses, plus the exposed-agent history at the end of this list, which the pack does not read yet.
+pack uses, including the exposed-agent history at the end of this list.
 Sources hosted on GitHub can be replayed through their commit history; the rest publish current state
 only. offensive.agency publishes the observation days themselves, so those are imported as stated
 rather than inferred from when a line appeared.
+
+Every tag belongs to a `bucket` in `index.json`. A new tag inside an existing bucket needs nothing
+from a reader; a new bucket needs one that knows what to write for it. That is a contract, so the
+classification pack reports the buckets it does not know instead of skipping them silently.
 
 <!-- sources:start -->
 Sources whose content changes often are fetched on every run; the rest ship inside the
