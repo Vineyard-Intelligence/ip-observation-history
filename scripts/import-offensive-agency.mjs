@@ -104,15 +104,42 @@ async function main() {
   }
   process.stdout.write(` ${kind.size} hosts\n`);
 
+  // The shard record carries a tag, not a title: `oa_artex` says nothing a reader can show. The
+  // tracker knows each agent's display name, and index.json carries it so the pack never has to
+  // keep its own copy of a list that grows.
+  const agents = await request(`${API}/agents`);
+  const names = new Map(
+    (agents?.data ?? []).flatMap((a) => (a?.slug && a?.name ? [[a.slug, a.name]] : [])),
+  );
+
   const skipped = { ipv6: 0, cdn: 0 };
   let added = 0;
   let widened = 0;
+  let named = 0;
+
+  // Names are refreshed for every tag, not only for the agents seen in the days read: a source
+  // that went quiet would otherwise keep a stale title for as long as it stays quiet.
+  for (const [label, source] of Object.entries(state.sources)) {
+    const name = names.get(label.slice(PREFIX.length));
+    if (name && source.name !== name) {
+      source.name = name;
+      named++;
+    }
+  }
 
   for (const day of days) {
     const doc = await request(`${API}/days/${day}`);
     for (const [slug, ips] of Object.entries(doc?.data?.agents ?? {})) {
       const label = PREFIX + slug;
-      const source = (state.sources[label] ??= { url: `${API}/agents/${slug}`, entries: {} });
+      let source = state.sources[label];
+      if (!source) {
+        source = state.sources[label] = { url: `${API}/agents/${slug}`, entries: {} };
+        const name = names.get(slug);
+        if (name) {
+          source.name = name;
+          named++;
+        }
+      }
       for (const ip of ips) {
         if (!isIpv4(ip)) {
           skipped.ipv6++;
@@ -142,7 +169,8 @@ async function main() {
 
   const prev = state.import ?? {};
   // A timestamp alone must not create a commit: the second run of a day re-reads the same list.
-  const changed = added > 0 || widened > 0 || prev.ref_day !== refDay || prev.last_day_read !== days.at(-1);
+  const changed =
+    added > 0 || widened > 0 || named > 0 || prev.ref_day !== refDay || prev.last_day_read !== days.at(-1);
   const nextImport = {
     at: new Date().toISOString(),
     source: `${API}/`,
@@ -164,7 +192,7 @@ async function main() {
 
   console.log(
     `${DRY ? "(dry run) " : ""}${BUCKET}: ${rows} rows in ${tags} tags, ` +
-      `+${added} new, ${widened} widened, cursor ${nextImport.last_day_read}, ` +
+      `+${added} new, ${widened} widened, ${named} renamed, cursor ${nextImport.last_day_read}, ` +
       `skipped ${skipped.ipv6} IPv6 / ${skipped.cdn} CDN` +
       (DRY || changed ? "" : " · no change, not written"),
   );

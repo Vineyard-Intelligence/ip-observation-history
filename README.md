@@ -204,7 +204,7 @@ stays null there for the same reason — the rows were imported, not seen by our
 sources.json   source definitions
 state/         working state, one file per bucket (human readable)
 shards/        lookup shards, keyed by the address's first octet (/8)
-index.json     source URLs, shard list, empty-/8 bitmap
+index.json     source URLs, display names, shard list, empty-/8 bitmap
 deltas/        per-day changes
 archive/       rows dormant longer than the retention window
 ```

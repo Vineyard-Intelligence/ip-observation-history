@@ -38,7 +38,8 @@ for (const bucket of BUCKETS) {
   if (!existsSync(path)) continue;
   const state = JSON.parse(readFileSync(path, "utf8"));
   for (const [label, src] of Object.entries(state.sources)) {
-    urls.set(label, { source: src.url, bucket });
+    // `name` is the readable title (offensive.agency's agents); a tag alone cannot be shown.
+    urls.set(label, { source: src.url, bucket, ...(src.name ? { name: src.name } : {}) });
     for (const [cidr, row] of Object.entries(src.entries ?? {})) {
       const [addr, bitsRaw] = cidr.split("/");
       const bits = Number(bitsRaw);
