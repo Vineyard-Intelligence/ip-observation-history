@@ -27,10 +27,20 @@ jobs:
         with:
           node-version: 22
 
-      - name: Collect and rebuild shards
-        run: |
-          node scripts/collect.mjs
-          node scripts/build-shards.mjs
+      - name: Collect
+        run: node scripts/collect.mjs
+
+      # The tracker publishes once a day and the importer re-reads its last day, so the 12:15 run is
+      # usually a no-op. A failure here must not cost the collection its commit — the importer writes
+      # nothing on failure and the next run resumes from the same cursor — so the step may fail and
+      # the job turns red after the commit instead.
+      - name: Import exposed-agent history
+        id: exposure
+        continue-on-error: true
+        run: node scripts/import-offensive-agency.mjs
+
+      - name: Rebuild shards
+        run: node scripts/build-shards.mjs
 
       # A run that fails halfway still commits what it did get, so one bad source does not stall the
       # whole history. The failure list lands in deltas/runs.json.
@@ -45,6 +55,10 @@ jobs:
             git commit -m "collect $(date -u +%Y-%m-%dT%H:%MZ)"
             git push
           fi
+
+      - name: Fail on import error
+        if: steps.exposure.outcome == 'failure'
+        run: exit 1
 
       # Two missed runs in a row is a 24-hour hole. Open one issue and stop piling on.
       - name: Warn on repeated failure

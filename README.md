@@ -1,13 +1,16 @@
 # IP Observation History
 
 The time dimension for IP classification. For every address it keeps the first and last moment a
-source listed it, plus the upstream commit that said so. This is data, not a plugin.
+source listed it and, where the source has one, the upstream commit that said so. This is data, not
+a plugin.
 
 ## Data sources
 
 The same sources the [IP Classification](https://github.com/Vineyard-Intelligence/pluginpack-ip-classification)
-pack uses. Sources hosted on GitHub can be replayed through their commit history; the rest publish
-current state only.
+pack uses, plus the exposed-agent history at the end of this list, which the pack does not read yet.
+Sources hosted on GitHub can be replayed through their commit history; the rest publish current state
+only. offensive.agency publishes the observation days themselves, so those are imported as stated
+rather than inferred from when a line appeared.
 
 <!-- sources:start -->
 Sources whose content changes often are fetched on every run; the rest ship inside the
@@ -121,6 +124,58 @@ bundled snapshot.
 
 <!-- sources:end -->
 
+### Exposed offensive AI agents
+
+Addresses running an exposed console of an offensive AI agent: autonomous penetration-testing
+frameworks driven by language models. Unlike everywhere else above, these days are the publisher's
+own observations, per agent — `first_seen_at`/`last_seen_at` are the first and last day it saw that
+agent on the address.
+
+| Name | Value | Source |
+|---|---|---|
+| AgenticPentest | `oa_agenticpentest` | <https://www.offensive.agency/api/v1/agents/agenticpentest> |
+| AIDA | `oa_aida` | <https://www.offensive.agency/api/v1/agents/aida> |
+| AIRecon | `oa_airecon` | <https://www.offensive.agency/api/v1/agents/airecon> |
+| AiScan-N | `oa_aiscan-n` | <https://www.offensive.agency/api/v1/agents/aiscan-n> |
+| ARTEX | `oa_artex` | <https://www.offensive.agency/api/v1/agents/artex> |
+| ARTEX-CC | `oa_artex-cc` | <https://www.offensive.agency/api/v1/agents/artex-cc> |
+| AutoCVE | `oa_autocve` | <https://www.offensive.agency/api/v1/agents/autocve> |
+| BugTraceAI | `oa_bugtraceai` | <https://www.offensive.agency/api/v1/agents/bugtraceai> |
+| Cairn | `oa_cairn` | <https://www.offensive.agency/api/v1/agents/cairn> |
+| Chufeng Agent Core | `oa_chufeng-agent-core` | <https://www.offensive.agency/api/v1/agents/chufeng-agent-core> |
+| CyberStrike | `oa_cyberstrike` | <https://www.offensive.agency/api/v1/agents/cyberstrike> |
+| CyberStrikeAI | `oa_cyberstrikeai` | <https://www.offensive.agency/api/v1/agents/cyberstrikeai> |
+| Decepticon | `oa_decepticon` | <https://www.offensive.agency/api/v1/agents/decepticon> |
+| DeepAudit | `oa_deepaudit` | <https://www.offensive.agency/api/v1/agents/deepaudit> |
+| Hermes Agent | `oa_hermes-agent` | <https://www.offensive.agency/api/v1/agents/hermes-agent> |
+| HexStrike AI | `oa_hexstrike` | <https://www.offensive.agency/api/v1/agents/hexstrike> |
+| LuaN1aoAgent | `oa_luan1aoagent` | <https://www.offensive.agency/api/v1/agents/luan1aoagent> |
+| Muteki | `oa_muteki` | <https://www.offensive.agency/api/v1/agents/muteki> |
+| NeuroSploit | `oa_neurosploit` | <https://www.offensive.agency/api/v1/agents/neurosploit> |
+| NyxStrike | `oa_nyxstrike` | <https://www.offensive.agency/api/v1/agents/nyxstrike> |
+| open-kritt | `oa_open-kritt` | <https://www.offensive.agency/api/v1/agents/open-kritt> |
+| PentAGI | `oa_pentagi` | <https://www.offensive.agency/api/v1/agents/pentagi> |
+| Pentest-Swarm-AI | `oa_pentestswarm` | <https://www.offensive.agency/api/v1/agents/pentestswarm> |
+| RedAmon | `oa_redamon` | <https://www.offensive.agency/api/v1/agents/redamon> |
+| REDCELL | `oa_redcell` | <https://www.offensive.agency/api/v1/agents/redcell> |
+| sapper-v2 | `oa_sapper-v2` | <https://www.offensive.agency/api/v1/agents/sapper-v2> |
+| StrikeAgent AtkBrain-Flash | `oa_strikeagent-atkbrain` | <https://www.offensive.agency/api/v1/agents/strikeagent-atkbrain> |
+| Strix | `oa_strix` | <https://www.offensive.agency/api/v1/agents/strix> |
+| T3MP3ST | `oa_t3mp3st` | <https://www.offensive.agency/api/v1/agents/t3mp3st> |
+| Viper | `oa_viper` | <https://www.offensive.agency/api/v1/agents/viper> |
+| VulnClaw | `oa_vulnclaw` | <https://www.offensive.agency/api/v1/agents/vulnclaw> |
+| Vulnerator AI | `oa_vulnerator-ai` | <https://www.offensive.agency/api/v1/agents/vulnerator-ai> |
+| WormXGPT | `oa_wormxgpt` | <https://www.offensive.agency/api/v1/agents/wormxgpt> |
+| Xalgorix | `oa_xalgorix` | <https://www.offensive.agency/api/v1/agents/xalgorix> |
+| Z3r0 | `oa_z3r0` | <https://www.offensive.agency/api/v1/agents/z3r0> |
+
+Data by [offensive.agency](https://www.offensive.agency), from ONYPHE, under
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); the credit is a condition of the licence.
+A listed address runs an exposed instance and says nothing about who runs it. CDN fronts are left
+out — an address there is shared by thousands of unrelated sites, so only the domain would mean
+anything — and IPv6 is out of range for the shards. `oa_viper` is the agent Viper, not the `viper`
+C2 family.
+
 ## Record
 
 ```json
@@ -132,7 +187,9 @@ bundled snapshot.
 ```
 
 Epoch seconds, UTC. `null` means unknown. The source URL is `index.json.sources[tag]`; a link to the
-exact commit is `source.replace("/main/", "/blob/" + ref_last + "/")`.
+exact commit is `source.replace("/main/", "/blob/" + ref_last + "/")`. `oa_*` rows have no commit to
+point at: the source is an API, and the days are the publisher's observations. `first_observed_at`
+stays null there for the same reason — the rows were imported, not seen by our own collection.
 
 | Field | Meaning |
 |---|---|
@@ -162,7 +219,11 @@ const shard = await fetch(`shards/${String(o1).padStart(3, "0")}.json`).then((r)
 
 - Collected every 12 hours (00:15 / 12:15 UTC). The run timestamp is captured once and reused for
   every record.
-- Rows are dropped 180 days after `last_seen_at`; commit history is squashed after 30 days.
+- The exposed-agent bucket is imported after the tracker's own collection: `npm run import-exposure`.
+  It re-reads the last day it read, because the tracker publishes that day while it is still in
+  progress, and writes only when a row or the data day moved.
+- Rows are dropped 180 days after `last_seen_at`; commit history is squashed after 30 days. The
+  exposure bucket is not pruned — the tracker still publishes every one of those days.
 - `npm run backfill` once, then `npm run update`.
 
 An empty `first_seen_at` means the address disappeared before collection started. Presence in a source
