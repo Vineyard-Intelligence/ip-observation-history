@@ -226,6 +226,17 @@ anything — and IPv6 is out of range for the shards. `viper_agent` carries the 
 bucket already owns `viper` (the same product, a different claim); tags are keys, and two claims need
 two keys.
 
+## ASN layer
+
+`asn/<first octet>.json` maps every IPv4 range to its origin ASN, country and organization, from
+[iptoasn.com](https://iptoasn.com/) (PDDL 1.0 — public domain dedication, rebuilt there hourly). It is
+not a source tag: a reader fetches the file for the address's /8 together with the shard, and ranges
+are clipped at /8 boundaries so a short prefix is present in every file it reaches.
+
+```
+{"b": 1796816602, "r": [[134744064, 134744319, 15169]], "o": {"15169": ["US", "Google LLC"]}}
+```
+
 ## Record
 
 ```json
@@ -259,6 +270,7 @@ index.json     source URLs, display names, shard list, empty-/8 bitmap
 deltas/        per-day changes
 archive/       rows dormant longer than the retention window
 data/          local snapshots a source is read from (Korean carrier ranges)
+asn/           origin ASN, country and organization, one file per /8 (iptoasn, PDDL)
 ```
 
 A lookup fetches exactly one shard:

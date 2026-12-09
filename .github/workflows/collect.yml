@@ -39,6 +39,11 @@ jobs:
         continue-on-error: true
         run: node scripts/import-offensive-agency.mjs
 
+      # The ASN layer follows the collection: its source is rebuilt hourly upstream, but the /8
+      # files only change when routing does.
+      - name: Build ASN layer
+        run: node scripts/build-asn.mjs
+
       - name: Rebuild shards
         run: node scripts/build-shards.mjs
 
