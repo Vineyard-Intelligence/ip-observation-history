@@ -1,0 +1,17 @@
+# LG U+ mobile cellular (LTE/5G) CGNAT address space.
+# Curated from public Korean mobile carrier documentation (ko.wikipedia.org,
+# namu.wiki) and cross-checked against KISA/KRNIC WHOIS and live BGP
+# (AS17853 LGTELECOM). Excludes wired broadband (AS17858 LG Powercomm),
+# corporate/IDC/CDN (AS3786 LG Dacom), and public/gov (AS9316/AS9950
+# PubnetPlus) ASNs. Shared /16 blocks (117.111, 211.36) are trimmed to
+# AS17853's routed boundaries (excluding PubnetPlus, provincial offices of
+# education, Elimnet, Samsung SDS, Shinsegae, D'Live, and Sejong Telecom).
+# Retired legacy CDMA/3G ranges (shut down 2021) are omitted.
+106.96.0.0/16
+106.101.0.0/16
+106.102.0.0/16
+117.111.0.0/19
+211.36.128.0/19
+223.171.0.0/16
+223.172.0.0/16
+223.174.0.0/15

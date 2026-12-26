@@ -1,0 +1,11 @@
+# KT mobile cellular (3G/LTE/5G) CGNAT address space.
+# Curated from public Korean mobile carrier documentation (ko.wikipedia.org,
+# namu.wiki) and cross-checked against KISA/KRNIC WHOIS and live BGP (AS4766).
+# Excludes KT wired broadband (Kornet), KT Cloud/IDC, and enterprise customer
+# blocks. Shared /16 ranges are trimmed to KT's allocated boundary
+# (211.246.0.0/17 excludes 211.246.128.0/17, Seokyung Cable TV AS9694).
+39.7.0.0/16
+110.70.0.0/16
+118.235.0.0/16
+175.223.0.0/16
+211.246.0.0/17

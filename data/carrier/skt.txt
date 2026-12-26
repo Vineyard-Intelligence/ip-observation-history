@@ -1,0 +1,26 @@
+# SK Telecom mobile cellular (3G/LTE/5G/roaming) CGNAT address space.
+# Curated from public Korean mobile carrier documentation (ko.wikipedia.org,
+# namu.wiki) and cross-checked against KISA/KRNIC WHOIS and live BGP (AS9644).
+# Excludes SK Broadband wired/cable/gov/mil ASNs (AS9318, AS23575, AS46004,
+# etc.) and trims shared /16 blocks (203.226, 211.234, 211.235) to AS9644's
+# routed boundaries (excluding Daelim, Doosan, NATECOMMS, LG DACOM, Namincheon
+# Broadcasting, ULNetworks, and abcle).
+27.160.0.0/12
+27.176.0.0/13
+42.35.0.0/16
+42.36.0.0/16
+203.226.192.0/19
+203.226.224.0/20
+203.226.240.0/21
+203.226.248.0/22
+211.234.128.0/18
+211.234.192.0/19
+211.234.224.0/21
+211.234.232.0/22
+211.234.236.0/23
+211.234.238.0/24
+211.234.244.0/22
+211.234.248.0/21
+211.235.64.0/18
+211.235.128.0/18
+223.32.0.0/11
